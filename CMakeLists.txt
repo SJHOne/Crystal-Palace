@@ -1,0 +1,56 @@
+cmake_minimum_required(VERSION 3.22)
+project(CrystalPalace VERSION 0.1.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+enable_testing()
+
+option(CP_BUILD_PLUGIN "Build the JUCE plugin and host test" ON)
+
+# DSP: plain C++, no JUCE.
+add_library(crystal_dsp INTERFACE)
+target_include_directories(crystal_dsp INTERFACE dsp)
+
+add_executable(dsp_tests tests/dsp_tests.cpp)
+target_link_libraries(dsp_tests PRIVATE crystal_dsp)
+add_test(NAME dsp COMMAND dsp_tests)
+
+if(CP_BUILD_PLUGIN)
+  include(FetchContent)
+  FetchContent_Declare(JUCE
+    GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+    GIT_TAG 9.0.7
+    GIT_SHALLOW ON)
+  FetchContent_MakeAvailable(JUCE)
+
+  juce_add_plugin(CrystalPalace
+    PRODUCT_NAME "Crystal Palace"
+    COMPANY_NAME "Crystal Palace Project"
+    BUNDLE_ID "local.crystalpalace.plugin"
+    PLUGIN_MANUFACTURER_CODE Cpal
+    PLUGIN_CODE Cpl1
+    FORMATS VST3 Standalone
+    VST3_CATEGORIES Fx Modulation
+    COPY_PLUGIN_AFTER_BUILD FALSE)
+  target_sources(CrystalPalace PRIVATE plugin/Processor.cpp plugin/Editor.cpp)
+  target_compile_definitions(CrystalPalace PUBLIC
+    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+  target_link_libraries(CrystalPalace
+    PRIVATE crystal_dsp juce::juce_audio_utils
+    PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+
+  # Loads the built VST3 as a DAW would and checks all 16 input buses.
+  juce_add_console_app(host_test PRODUCT_NAME "host_test")
+  target_sources(host_test PRIVATE tests/host_test.cpp)
+  target_compile_definitions(host_test PRIVATE
+    JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+  target_link_libraries(host_test PRIVATE juce::juce_audio_processors
+    juce::juce_recommended_config_flags)
+  add_dependencies(host_test CrystalPalace_VST3)
+  get_target_property(cp_vst3 CrystalPalace_VST3 JUCE_PLUGIN_ARTEFACT_FILE)
+  add_test(NAME host COMMAND host_test "${cp_vst3}")
+
+  juce_add_console_app(ui_snapshot PRODUCT_NAME "ui_snapshot")
+  target_sources(ui_snapshot PRIVATE tests/ui_snapshot.cpp)
+  target_link_libraries(ui_snapshot PRIVATE CrystalPalace crystal_dsp juce::juce_audio_utils)
+endif()
