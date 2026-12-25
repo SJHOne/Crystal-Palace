@@ -4,22 +4,36 @@
 
 Sixteen mono inputs swept by a motor-driven capacitive pickup, after Dave Young's BBC Radiophonic Workshop machine.
 
-Radiophonic Studio uses a copy of `dsp/`, in its `dsp/crystal`. Make changes here first, then copy them there.
+An independent tribute, not made or endorsed by the BBC.
 
+## Install
+Download the zip from [Releases](https://github.com/SJHOne/Crystal-Palace/releases), and copy the `Crystal Palace.vst3` folder from it to
+`%LOCALAPPDATA%\Programs\Common\VST3`. It needs 64-bit Windows 10 or later. `Read me.txt` in the zip says how to use it in Cubase.
+
+## Code
 - `dsp/` audio engine, plain C++17, no JUCE
 - `plugin/` JUCE 9 plugin and interface
 - `tests/` engine tests, VST3 host test, interface snapshot and CPU check
+- `release/` the release script, the notes for its page and the instructions that go in the zip
 
-## Build and test (PowerShell)
-    $bin = "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin"
-    & "$bin\cmake.exe" -S . -B build/full -G "Visual Studio 17 2022" -A x64
-    & "$bin\cmake.exe" --build build/full --config Release --parallel
-    & "$bin\ctest.exe" --test-dir build/full -C Release -j2
+Radiophonic Studio uses a copy of `dsp/`. Make changes here first, then copy them there.
 
-## Install for the current user
-    $dest = "$env:LOCALAPPDATA\Programs\Common\VST3"
-    New-Item -ItemType Directory -Force $dest | Out-Null
-    Copy-Item -Recurse -Force "build\full\CrystalPalace_artefacts\Release\VST3\Crystal Palace.vst3" $dest
+## Building
+You need Visual Studio 2022 (Community or Build Tools) with **Desktop development with C++** and **C++ CMake tools for Windows**,
+and an internet connection for the first build, which downloads JUCE 9.0.7. In **Developer PowerShell for VS 2022**, from this folder:
+
+    cmake -S . -B build/full -G "Visual Studio 17 2022" -A x64
+    cmake --build build/full --config Release --parallel
+    ctest --test-dir build/full -C Release -j2
+
+The plugin is `build/full/CrystalPalace_artefacts/Release/VST3/Crystal Palace.vst3`. It is a folder: copy all of it.
+
+It should also pass [pluginval](https://github.com/Tracktion/pluginval/releases) at strictness 10. Unpack that in `tools/pluginval`, which is not in git.
+
+### Making a release
+1. Give `CMakeLists.txt` a new version, bring `release/Notes.md` up to date, commit and push.
+2. Run `release/Make release.bat`. It builds, runs the tests and pluginval, packs the zip and puts it on GitHub as a draft. With `-NoUpload` it stops once the zip is made.
+3. Look the draft over on GitHub, under Releases, and press **Publish**.
 
 ## Cubase check (not yet done; needs version 11 or later for multiple side-chains)
 1. Put the plugin on a **stereo** channel. That channel is input 1.

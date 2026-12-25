@@ -1,0 +1,21 @@
+CRYSTAL PALACE
+A VST3 effect for 64-bit Windows 10 or later.
+
+TO INSTALL
+1. Close your music program.
+2. Copy the whole folder "Crystal Palace.vst3" into this one, making it if it is not there:
+     %LOCALAPPDATA%\Programs\Common\VST3
+   (Paste that line into the address bar of File Explorer.)
+3. Start your music program. If the plugin is not listed, scan for plugins again.
+
+To remove it, delete "Crystal Palace.vst3" from that folder.
+
+TO USE IT IN CUBASE (version 11 or later)
+1. Put it on a stereo channel. That channel is input 1.
+2. Turn on side-chaining in the plugin's window, and send other tracks to Input 2, Input 3 and so on.
+3. Click the jacks with the same numbers. An empty jack repeats the one before it.
+4. Turn up Speed, or switch on Sync and choose the beats in each turn.
+
+With only jack 1 plugged in, the sound passes through unchanged. Plug in a second, or turn up the pan, tremolo or vibrato.
+
+An independent tribute, not made or endorsed by the BBC.

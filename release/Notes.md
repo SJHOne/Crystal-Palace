@@ -1,0 +1,13 @@
+The first release: a VST3 effect for 64-bit Windows, after the Crystal Palace that Dave Young built for the BBC Radiophonic Workshop.
+
+Sixteen inputs stand in a ring, and a motor-driven pickup sweeps past them in turn, fading from each to the next. Slowly, it makes a melody; faster, a rhythm; faster still, a texture.
+
+- Sixteen inputs, fed by side-chains. An empty jack repeats the one before it
+- A motor with weight, which takes time to speed up and slow down, or keeps to the beat
+- Panning, tremolo and vibrato that follow the rotor
+
+**To install:** download the zip, and copy the `Crystal Palace.vst3` folder from it to `%LOCALAPPDATA%\Programs\Common\VST3`. `Read me.txt` has the details. The plugin is not digitally signed.
+
+**An early version.** It passes its automatic tests and pluginval at its strictest level, but has had little use in real projects. Please report anything odd under Issues.
+
+An independent tribute, not made or endorsed by the BBC.
