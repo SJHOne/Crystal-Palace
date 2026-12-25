@@ -1,5 +1,7 @@
 # Crystal Palace VST3
 
+<img width="988" height="785" alt="image" src="https://github.com/user-attachments/assets/dfe76aef-645d-41e7-85d3-029e7c57e477" />
+
 Sixteen mono inputs swept by a motor-driven capacitive pickup, after Dave Young's BBC Radiophonic Workshop machine.
 
 Radiophonic Studio uses a copy of `dsp/`, in its `dsp/crystal`. Make changes here first, then copy them there.
