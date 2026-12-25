@@ -3,6 +3,8 @@ project(CrystalPalace VERSION 0.1.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+# Built in, so that the plugin loads on a computer without the Microsoft runtime package.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 enable_testing()
 
 option(CP_BUILD_PLUGIN "Build the JUCE plugin and host test" ON)
