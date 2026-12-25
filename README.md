@@ -1,9 +1,8 @@
 # Crystal Palace VST3
 
 Sixteen mono inputs swept by a motor-driven capacitive pickup, after Dave Young's BBC Radiophonic Workshop machine.
-Research and design: `E:\Claude\Ideas\crystal-palace-vst3.md`
 
-Radiophonic Studio (`E:\Claude\RadiophonicStudio`) uses a copy of `dsp/`, in its `dsp/crystal`. Make changes here first, then copy them there.
+Radiophonic Studio uses a copy of `dsp/`, in its `dsp/crystal`. Make changes here first, then copy them there.
 
 - `dsp/` audio engine, plain C++17, no JUCE
 - `plugin/` JUCE 9 plugin and interface
