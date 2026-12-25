@@ -1,0 +1,17 @@
+Crystal Palace, a VST3 effect
+Copyright (C) 2026 Stephen Hobley
+https://github.com/SJHOne/Crystal-Palace
+
+This program is free software: you can redistribute it and/or modify it under the terms of version 3 of the
+GNU Affero General Public License, as published by the Free Software Foundation. It comes with no warranty,
+to the extent permitted by law. The licence is in the file LICENSE, and at https://www.gnu.org/licenses/agpl-3.0.html
+
+Additional term, under section 7(b) of that licence:
+
+  If you pass on this program, or a work based on it, you must keep this attribution, in the source code and
+  in the documentation or legal notices that go with the program:
+
+    "Based on Crystal Palace by Stephen Hobley, https://github.com/SJHOne/Crystal-Palace"
+
+It is built with the JUCE Framework (https://juce.com), used here under the same licence. JUCE and the other
+components it includes belong to their own authors, and keep their own notices.

@@ -39,7 +39,7 @@ Write-Host "`n== Pack" -ForegroundColor Cyan
 $folder = 'build\release\Crystal Palace'
 if (Test-Path $folder) { Remove-Item -Recurse -Force $folder }; if (Test-Path $zip) { Remove-Item -Force $zip }
 New-Item -ItemType Directory -Force $folder | Out-Null
-Copy-Item -Recurse $plugin $folder; Copy-Item 'release\Read me.txt' $folder
+Copy-Item -Recurse $plugin $folder; Copy-Item 'release\Read me.txt' $folder; Copy-Item LICENSE "$folder\LICENSE.txt"; Copy-Item NOTICE "$folder\NOTICE.txt"
 Compress-Archive -Path $folder -DestinationPath $zip
 Write-Host "The zip is $((Get-Item $zip).FullName)" -ForegroundColor Green
 if ($NoUpload) { exit 0 }

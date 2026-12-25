@@ -10,6 +10,12 @@ An independent tribute, not made or endorsed by the BBC.
 Download the zip from [Releases](https://github.com/SJHOne/Crystal-Palace/releases), and copy the `Crystal Palace.vst3` folder from it to
 `%LOCALAPPDATA%\Programs\Common\VST3`. It needs 64-bit Windows 10 or later. `Read me.txt` in the zip says how to use it in Cubase.
 
+## Licence
+Copyright (C) 2026 Stephen Hobley. Free software under the [GNU Affero General Public License, version 3](LICENSE).
+
+You may use it, share it, change it and build on it. If you pass on your version, or let people use it over a network, you must offer them its source under the same licence,
+and you must keep the credit given in [NOTICE](NOTICE): "Based on Crystal Palace by Stephen Hobley". Music you make with it is entirely yours.
+
 ## Code
 - `dsp/` audio engine, plain C++17, no JUCE
 - `plugin/` JUCE 9 plugin and interface

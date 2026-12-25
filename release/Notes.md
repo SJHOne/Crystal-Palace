@@ -10,4 +10,6 @@ Sixteen inputs stand in a ring, and a motor-driven pickup sweeps past them in tu
 
 **An early version.** It passes its automatic tests and pluginval at its strictest level, but has had little use in real projects. Please report anything odd under Issues.
 
+**Licence:** free software under the GNU AGPL, version 3. Use it, change it and share it; if you pass on your version, share its source too and credit Stephen Hobley. The source for this release is below.
+
 An independent tribute, not made or endorsed by the BBC.

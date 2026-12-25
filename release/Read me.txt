@@ -18,4 +18,8 @@ TO USE IT IN CUBASE (version 11 or later)
 
 With only jack 1 plugged in, the sound passes through unchanged. Plug in a second, or turn up the pan, tremolo or vibrato.
 
+LICENCE
+Copyright (C) 2026 Stephen Hobley. Free software, with no warranty, under the GNU Affero General Public License, version 3: see LICENSE.txt and NOTICE.txt.
+The source code is at https://github.com/SJHOne/Crystal-Palace
+
 An independent tribute, not made or endorsed by the BBC.
