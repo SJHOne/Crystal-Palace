@@ -1,8 +1,10 @@
-The first release: a VST3 effect for 64-bit Windows, after the Crystal Palace that Dave Young built for the BBC Radiophonic Workshop.
+**New in 0.2.0:** a new window, built like the machine: a clear Perspex box on aluminium pillars, sixteen sockets with their wires, a drum of vanes, and the pen nib that picked up the sound. It sounds the same as before, and songs made with 0.1.0 open as they were.
+
+A VST3 effect for 64-bit Windows, after the Crystal Palace that Dave Young built for the BBC Radiophonic Workshop.
 
 Sixteen inputs stand in a ring, and a motor-driven pickup sweeps past them in turn, fading from each to the next. Slowly, it makes a melody; faster, a rhythm; faster still, a texture.
 
-- Sixteen inputs, fed by side-chains. An empty jack repeats the one before it
+- Sixteen inputs, fed by side-chains. An empty socket repeats the one before it
 - A motor with weight, which takes time to speed up and slow down, or keeps to the beat
 - Panning, tremolo and vibrato that follow the rotor
 

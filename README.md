@@ -1,10 +1,19 @@
 # Crystal Palace VST3
 
-<img width="988" height="785" alt="image" src="https://github.com/user-attachments/assets/dfe76aef-645d-41e7-85d3-029e7c57e477" />
+![The plugin: a clear box seen from above, with sixteen sockets wired to a drum of vanes](art/window.jpg)
 
 Sixteen mono inputs swept by a motor-driven capacitive pickup, after Dave Young's BBC Radiophonic Workshop machine.
 
 An independent tribute, not made or endorsed by the BBC.
+
+## What is true to the machine
+- From accounts of it: the clear Perspex box, sixteen inputs and four outputs, fixed vanes and one that turns, a dictation machine's motor, empty sockets that repeat the one before,
+  and a pickup made from the gold nib of a Conway-Stewart fountain pen
+- From a photograph: the pillars, the dowels in the box's edges, the column of sockets with its grey strips and coloured wires, and two black-knobbed levers in slots
+- Our guesses: the shape of the vanes, and that the levers were for speed and weight. The four outputs are only a picture here: the plugin's sound leaves in stereo
+- Our additions: pan, tremolo, vibrato, tempo sync, and going round from 16 to 1
+
+Learned from Ray White's [*Radiophonic Workshop: Early Days*](https://whitefiles.org/rws/r02.htm) and David Peterson's [Crystal Palace for VCV Rack](https://github.com/djpeterso23662/CrystalPalace), whose code is not used.
 
 ## Install
 Download the zip from [Releases](https://github.com/SJHOne/Crystal-Palace/releases), and copy the `Crystal Palace.vst3` folder from it to
@@ -19,7 +28,9 @@ and you must keep the credit given in [NOTICE](NOTICE): "Based on Crystal Palace
 ## Code
 - `dsp/` audio engine, plain C++17, no JUCE
 - `plugin/` JUCE 9 plugin and interface
-- `tests/` engine tests, VST3 host test, interface snapshot and CPU check
+- `art/` the window: `bench.py` models and renders it in Blender, `pack.py` gathers it into `art/images`, which is built in. Blender is needed only to change it:
+  `blender -b --factory-startup -P art/bench.py -- build/art`, then `python art/pack.py build/art` (needs Pillow and NumPy)
+- `tests/` engine tests, VST3 host test, and the window: what clicks do, a picture and the CPU check
 - `release/` the release script, the notes for its page and the instructions that go in the zip
 
 Radiophonic Studio uses a copy of `dsp/`. Make changes here first, then copy them there.

@@ -13,10 +13,10 @@ To remove it, delete "Crystal Palace.vst3" from that folder.
 TO USE IT IN CUBASE (version 11 or later)
 1. Put it on a stereo channel. That channel is input 1.
 2. Turn on side-chaining in the plugin's window, and send other tracks to Input 2, Input 3 and so on.
-3. Click the jacks with the same numbers. An empty jack repeats the one before it.
+3. Click the sockets with the same numbers. An empty socket repeats the one before it.
 4. Turn up Speed, or switch on Sync and choose the beats in each turn.
 
-With only jack 1 plugged in, the sound passes through unchanged. Plug in a second, or turn up the pan, tremolo or vibrato.
+With only socket 1 plugged in, the sound passes through unchanged. Plug in a second, or turn up the pan, tremolo or vibrato.
 
 LICENCE
 Copyright (C) 2026 Stephen Hobley. Free software, with no warranty, under the GNU Affero General Public License, version 3: see LICENSE.txt and NOTICE.txt.

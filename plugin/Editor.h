@@ -1,16 +1,49 @@
 #pragma once
 #include "Processor.h"
+#include "Art.h"
 
-/** Top view of the machine: click a jack to patch it. */
-class RotorView : public juce::Component, public juce::SettableTooltipClient, private juce::Timer
+/** Where things are in the rendered picture, in the window's own measure. The same numbers are in art/bench.py. */
+namespace place
+{
+constexpr int width = 1200, height = 712;
+inline const juce::Point<float> drum { 420, 305 };
+inline juce::Point<float> socket (int n) { return { 78, 84 + 29.5f * (float) n }; }
+}
+
+/** The column of sixteen sockets, and their wires to the drum: click a socket to plug or unplug that input. */
+class SocketsView : public juce::Component, public juce::SettableTooltipClient, private juce::Timer
 {
 public:
-    explicit RotorView (CrystalProcessor&);
+    explicit SocketsView (CrystalProcessor&);
     void paint (juce::Graphics&) override;
     void mouseDown (const juce::MouseEvent&) override;
+    bool hitTest (int x, int) override { return x < 140 - getX(); }
+private:
+    void timerCallback() override;
+    CrystalProcessor& processor; std::array<int, crystal::numInputs> sources {}; std::array<bool, crystal::numInputs> plugged {};
+};
+
+/** The drum from above: the fixed vanes, the one that turns past them, and the pen nib that takes the sound from its shaft. */
+class DrumView : public juce::Component, public juce::SettableTooltipClient, private juce::Timer
+{
+public:
+    explicit DrumView (CrystalProcessor&);
+    void paint (juce::Graphics&) override;
+    void mouseDown (const juce::MouseEvent&) override;
+    bool hitTest (int x, int y) override { return getLocalBounds().getCentre().getDistanceFrom ({ x, y }) < 241; }
 private:
     void timerCallback() override { repaint(); }
-    juce::Point<float> jackPosition (int n) const;
+    CrystalProcessor& processor;
+};
+
+/** How fast it really turns, which is not what is asked for until the motor has got there. */
+class SpeedView : public juce::Component, private juce::Timer
+{
+public:
+    explicit SpeedView (CrystalProcessor& p) : processor (p) { startTimerHz (10); setInterceptsMouseClicks (false, false); }
+    void paint (juce::Graphics&) override;
+private:
+    void timerCallback() override { repaint(); }
     CrystalProcessor& processor;
 };
 
@@ -22,24 +55,19 @@ public:
     void paint (juce::Graphics&) override;
     void resized() override;
 
+    SocketsView sockets; DrumView drum;
 private:
     using State = juce::AudioProcessorValueTreeState;
-    struct Knob { juce::Slider slider; juce::Label label; std::unique_ptr<State::SliderAttachment> link; };
-    struct Menu { juce::ComboBox box; juce::Label label; std::unique_ptr<State::ComboBoxAttachment> link; };
-    struct Toggle { juce::ToggleButton button; std::unique_ptr<State::ButtonAttachment> link; };
-    struct Section { juce::String title; juce::Rectangle<int> area; int columns; std::vector<juce::Component*> items; };
-
-    juce::Component* knob (const juce::String& id, const juce::String& name);
-    juce::Component* menu (const juce::String& id, const juce::String& name);
-    juce::Component* toggle (const juce::String& id, const juce::String& name);
+    struct Control { std::unique_ptr<juce::Component> part; juce::String label; juce::Rectangle<int> labelArea; std::unique_ptr<State::SliderAttachment> slider; std::unique_ptr<State::ComboBoxAttachment> box; std::unique_ptr<State::ButtonAttachment> button; };
+    void knob (const char* id, const char* label, int x, int y, const char* tip);
+    void lever (const char* id, const char* label, int x, int y, int length, const char* tip);
+    void menu (const char* id, const char* label, int x, int y, int w, const char* tip);
+    void toggle (const char* id, const char* label, int x, int y, int w, const char* tip);
+    Control& add (juce::Component*, const char* label, juce::Rectangle<int> labelArea, const char* tip);
 
     CrystalProcessor& processor;
-    juce::LookAndFeel_V4 look;
-    juce::Component content;
-    RotorView rotor;
-    juce::OwnedArray<Knob> knobs;
-    juce::OwnedArray<Menu> menus;
-    juce::OwnedArray<Toggle> toggles;
-    std::vector<Section> sections;
+    art::Look look; art::Backdrop backdrop;
+    juce::Component content; SpeedView speed;
+    std::vector<Control> controls;
     juce::TooltipWindow tips { this };
 };

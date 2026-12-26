@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(CrystalPalace VERSION 0.1.0 LANGUAGES C CXX)
+project(CrystalPalace VERSION 0.2.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -25,6 +25,10 @@ if(CP_BUILD_PLUGIN)
     GIT_SHALLOW ON)
   FetchContent_MakeAvailable(JUCE)
 
+  # Rendered artwork, made by art/bench.py and art/pack.py.
+  file(GLOB CRYSTAL_IMAGES CONFIGURE_DEPENDS art/images/*)
+  juce_add_binary_data(artwork HEADER_NAME ArtData.h NAMESPACE artdata SOURCES ${CRYSTAL_IMAGES})
+
   juce_add_plugin(CrystalPalace
     PRODUCT_NAME "Crystal Palace"
     COMPANY_NAME "Crystal Palace Project"
@@ -38,7 +42,7 @@ if(CP_BUILD_PLUGIN)
   target_compile_definitions(CrystalPalace PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
   target_link_libraries(CrystalPalace
-    PRIVATE crystal_dsp juce::juce_audio_utils
+    PRIVATE crystal_dsp artwork juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 
   # Loads the built VST3 as a DAW would and checks all 16 input buses.
@@ -54,5 +58,6 @@ if(CP_BUILD_PLUGIN)
 
   juce_add_console_app(ui_snapshot PRODUCT_NAME "ui_snapshot")
   target_sources(ui_snapshot PRIVATE tests/ui_snapshot.cpp)
-  target_link_libraries(ui_snapshot PRIVATE CrystalPalace crystal_dsp juce::juce_audio_utils)
+  target_link_libraries(ui_snapshot PRIVATE CrystalPalace crystal_dsp artwork juce::juce_audio_utils)
+  add_test(NAME window COMMAND ui_snapshot)
 endif()
