@@ -166,6 +166,7 @@ void CrystalProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer&)
                 mono.applyGain (n, 0, count, 0.5f);
             }
             in[n] = mono.getReadPointer (n);
+            const float peak = mono.getMagnitude (n, 0, count); auto& most = arrived[(size_t) n]; if (peak > most.load()) most = peak;
         }
         engine.process (in, out.getWritePointer (0, start), out.getWritePointer (1, start),
                         count, params, transport, resetOnPlay);

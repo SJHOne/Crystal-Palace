@@ -23,6 +23,25 @@ private:
     CrystalProcessor& processor; std::array<int, crystal::numInputs> sources {}; std::array<bool, crystal::numInputs> plugged {};
 };
 
+/** A small lamp beside each socket: steady when sound arrives at one that is plugged in, and blinking when it is not, since that sound goes unheard. */
+class LampsView : public juce::Component, public juce::TooltipClient, private juce::Timer
+{
+public:
+    explicit LampsView (CrystalProcessor&);
+    void paint (juce::Graphics&) override;
+    void mouseDown (const juce::MouseEvent&) override;
+    juce::String getTooltip() override { return about (at (getMouseXYRelative().y)); }
+    /** 0 to 1 */
+    float light (int n) const;
+    juce::String about (int n) const;
+    void look (juce::int64 milliseconds);
+private:
+    void timerCallback() override { look (juce::Time::currentTimeMillis()); }
+    int at (int y) const { return juce::jlimit (0, crystal::numInputs - 1, juce::roundToInt (((float) (y + getY()) - place::socket (0).y) / 29.5f)); }
+    bool plugged (int n) const { return processor.state.getRawParameterValue ("patch" + juce::String (n + 1))->load() > 0.5f; }
+    CrystalProcessor& processor; std::array<float, crystal::numInputs> level {}, shown {}; bool blink = true;
+};
+
 /** The drum from above: the fixed vanes, the one that turns past them, and the pen nib that takes the sound from its shaft. */
 class DrumView : public juce::Component, public juce::SettableTooltipClient, private juce::Timer
 {
@@ -57,7 +76,7 @@ public:
 
     /** The PDF: inside the plugin's own folder, or beside the program that runs alone. A program is given to test this. */
     static juce::File manualFor (const juce::File& program);
-    SocketsView sockets; DrumView drum; Tag help { "Help" }, about { "About" }; About card;
+    SocketsView sockets; LampsView lamps; DrumView drum; Tag help { "Help" }, about { "About" }; About card;
 private:
     using State = juce::AudioProcessorValueTreeState;
     struct Control { std::unique_ptr<juce::Component> part; juce::String label; juce::Rectangle<int> labelArea; std::unique_ptr<State::SliderAttachment> slider; std::unique_ptr<State::ComboBoxAttachment> box; std::unique_ptr<State::ButtonAttachment> button; };

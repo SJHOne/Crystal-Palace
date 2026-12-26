@@ -30,6 +30,8 @@ public:
 
     juce::AudioProcessorValueTreeState state;
     std::atomic<float> shownAngle { 0 }, shownSpeed { 0 };
+    /** The loudest that has arrived at each input since the window last looked, whether or not it is plugged in. The window sets it back to 0. */
+    std::array<std::atomic<float>, crystal::numInputs> arrived {};
 
 private:
     static BusesProperties makeBuses();

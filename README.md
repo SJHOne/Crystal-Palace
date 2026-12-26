@@ -55,8 +55,5 @@ It should also pass [pluginval](https://github.com/Tracktion/pluginval/releases)
 2. Run `release/Make release.bat`. It builds, runs the tests and pluginval, packs the zip and puts it on GitHub as a draft. With `-NoUpload` it stops once the zip is made.
 3. Look the draft over on GitHub, under Releases, and press **Publish**.
 
-## Cubase check (not yet done; needs version 11 or later for multiple side-chains)
-1. Put the plugin on a **stereo** channel. That channel is input 1.
-2. Turn on side-chain in the plugin window and route other tracks to Input 2, 3 and so on.
-3. Click the matching numbered jacks in the plugin. An unplugged input repeats the previous one.
-4. Confirm how many of inputs 2-16 Cubase offers, and that each is heard as the rotor passes it.
+## In Cubase (version 11 or later)
+Cubase 14 lists all fifteen side-chains, as "1 - Input 2" to "15 - Input 16". Put the plugin on a stereo channel, turn on side-chaining in its window, send tracks to the inputs, and click the sockets whose lamps blink. The manual has an example.

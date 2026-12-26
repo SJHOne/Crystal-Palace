@@ -56,6 +56,37 @@ void SocketsView::paint (Graphics& g)
 }
 
 //==============================================================================
+LampsView::LampsView (CrystalProcessor& p) : processor (p) { for (auto& a : processor.arrived) a = 0; startTimerHz (20); }
+void LampsView::look (int64 now)
+{
+    blink = now % 700 < 420; bool same = true;
+    for (int n = 0; n < numInputs; ++n) { const auto k = (size_t) n; level[k] = jmax (processor.arrived[k].exchange (0.0f), level[k] * 0.8f); const float l = light (n); same = same && std::abs (l - shown[k]) < 0.02f; }
+    if (! same) { for (int n = 0; n < numInputs; ++n) shown[(size_t) n] = light (n); repaint(); }
+}
+float LampsView::light (int n) const
+{
+    const float db = Decibels::gainToDecibels (level[(size_t) n]); if (db < -60) return 0;
+    return plugged (n) ? jlimit (0.45f, 1.0f, jmap (db, -48.0f, -12.0f, 0.45f, 1.0f)) : blink ? 1.0f : 0.0f;
+}
+String LampsView::about (int n) const
+{
+    const String name ("input " + String (n + 1)); const bool sound = level[(size_t) n] > 0.001f, in = plugged (n);
+    return sound ? (in ? "Sound is arriving at " + name + "." : "Sound is arriving at " + name + ", but its socket is not plugged in, so it is not heard. Click to plug it in.")
+                 : (in ? "No sound is arriving at " + name + ", so its vanes are silent." : "No sound is arriving at " + name + ".");
+}
+void LampsView::mouseDown (const MouseEvent& e) { plugOrUnplug (processor, at (e.y)); }
+void LampsView::paint (Graphics& g)
+{
+    for (int n = 0; n < numInputs; ++n)
+    {
+        const Point<float> c ((float) getWidth() / 2, place::socket (n).y - (float) getY()); const float l = shown[(size_t) n]; const auto glass = Rectangle<float> (7.4f, 7.4f).withCentre (c);
+        g.setColour (Colours::white.withAlpha (0.3f)); g.fillEllipse (glass.expanded (1.1f).translated (0.3f, 0.6f)); g.setColour (Colour (0xff0d0f0f)); g.fillEllipse (glass.expanded (1.1f));
+        if (l > 0.02f) { const Colour warm (0xffffa21e); g.setGradientFill (ColourGradient (warm.withAlpha (0.75f * l), c, warm.withAlpha (0.0f), c.translated (9, 0), true)); g.fillEllipse (Rectangle<float> (18, 18).withCentre (c)); }
+        g.setColour (Colour (0xff4a2a12).interpolatedWith (Colour (0xffffd98a), l)); g.fillEllipse (glass); g.setColour (Colours::white.withAlpha (0.55f)); g.fillEllipse (Rectangle<float> (2.2f, 1.8f).withCentre (c.translated (-1.3f, -1.5f)));
+    }
+}
+
+//==============================================================================
 DrumView::DrumView (CrystalProcessor& p) : processor (p)
 {
     setTooltip ("Sixteen fixed vanes, one for each input, and one that turns past them without touching. Click a vane to plug or unplug its input.");
@@ -138,10 +169,10 @@ void CrystalEditor::toggle (const char* id, const char* label, int x, int y, int
     auto* b = new ToggleButton (label); auto& k = add (b, label, {}, tip); b->setBounds (x, y - 9, w, 58); k.button = std::make_unique<State::ButtonAttachment> (processor.state, id, *b);
 }
 
-CrystalEditor::CrystalEditor (CrystalProcessor& p) : AudioProcessorEditor (p), sockets (p), drum (p), processor (p), speed (p)
+CrystalEditor::CrystalEditor (CrystalProcessor& p) : AudioProcessorEditor (p), sockets (p), lamps (p), drum (p), processor (p), speed (p)
 {
     setLookAndFeel (&look); setOpaque (true); addAndMakeVisible (content); content.setInterceptsMouseClicks (false, true);
-    content.addAndMakeVisible (sockets); sockets.setBounds (24, 62, 330, 490); content.addAndMakeVisible (drum); drum.setBounds (170, 55, 500, 500); content.addAndMakeVisible (speed); speed.setBounds (933, 207, 194, 36);
+    content.addAndMakeVisible (sockets); sockets.setBounds (24, 62, 330, 490); content.addAndMakeVisible (lamps); lamps.setBounds (22, 70, 18, 472); content.addAndMakeVisible (drum); drum.setBounds (170, 55, 500, 500); content.addAndMakeVisible (speed); speed.setBounds (933, 207, 194, 36);
 
     lever ("speed", "Speed, turns a second", 706, 122, 190, "How fast the motor is asked to turn. Sync takes over from it.");
     lever ("inertia", "Inertia, seconds", 706, 178, 190, "How heavy the turning part is: how long it takes to reach its speed, and to run down.");

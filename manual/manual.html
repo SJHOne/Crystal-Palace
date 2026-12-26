@@ -53,14 +53,15 @@ li a, p a { color: #23555a; }
 <h2>Then with two</h2>
 <ol>
 <li>Send a second track to the plugin’s <b>Input 9</b>. <a href="#sending">Sending tracks to it</a> says how.</li>
-<li>Click socket <b>9</b>. A plug goes in, and the lower half of the column changes colour.</li>
+<li>The lamp beside socket <b>9</b> blinks: sound is arriving, but nothing is plugged in. Click the socket. A plug goes in, and the lower half of the column changes colour.</li>
 <li>Play. The two sounds now take turns, half a circle each.</li>
 </ol>
 
 <h1>The window</h1>
-<fig src="window" marks="78,556 165,215 420,480 420,190 545,382 924,122 924,178 948,100 692,226 802,282 922,225 922,294 694,410 862,398 1054,398 708,516 886,484 886,524 1054,507 60,624 429,624 798,624 1102,44 1159,44">Four sounds plugged in, at 1, 4, 8 and 13. The vane is on input 1.</fig>
+<fig src="window" marks="78,556 31,562 165,215 420,480 420,190 545,382 924,122 924,178 948,100 692,226 802,282 922,225 922,294 694,410 862,398 1054,398 708,516 886,484 886,524 1054,507 60,624 429,624 798,624 1102,44 1159,44">Four sounds plugged in, at 1, 4, 8 and 13. The vane is on input 1.</fig>
 <ol class="key">
 <li><b>Sockets</b> 1 to 16. Click one to plug or unplug it.</li>
+<li><b>Lamps.</b> One lights when sound arrives at that input. If it <b>blinks</b>, the socket is empty, so that sound is not heard.</li>
 <li><b>Wires.</b> Their colours show which sound each vane carries.</li>
 <li><b>Fixed vanes.</b> The ones you are hearing light up. Clicking one does the same as clicking its socket.</li>
 <li><b>Turning vane.</b></li>
@@ -107,12 +108,19 @@ li a, p a { color: #23555a; }
 <li>Put the plugin on a stereo track. That track is <b>input 1</b>.</li>
 <li>Turn on side-chaining for the plugin. In Cubase, version 11 or later, that is a button at the top of the plugin’s window.</li>
 <li>Send your other tracks to <b>Input 2</b>, <b>Input 3</b> and so on.</li>
-<li>Click the socket with the same number. Sending a track is not enough by itself.</li>
+<li>Look for blinking lamps, and click those sockets. Sending a track is not enough by itself: its socket must be plugged in.</li>
 <li>If you still hear those tracks directly, turn off their own way to the main output.</li>
 </ol>
 <p>Stereo tracks are made mono on their way in. The result leaves in stereo.</p>
-<div class="note"><p><b>Not sure how many you will get.</b> All sixteen inputs work in our own tests, but we have not yet counted how many each music program offers.</p></div>
+<div class="note"><p><b>In Cubase, go by the name and not the number before it.</b> Its list says “1 - Input 2”, “2 - Input 3” and so on to “15 - Input 16”, because it counts only the side-chains. To send a track to socket 10, choose “9 - Input 10”. Choose the input <b>before</b> you add the track: tracks added to the same input are mixed together.</p></div>
 <p>Each input also has a <b>Trim</b> of −24 to +12 dB, to even them out. The trims are not in the window: find them in your music program’s list of the plugin’s settings, as Trim 1 to Trim 16.</p>
+<h2>An example: drums and keys, taking turns</h2>
+<ol>
+<li>Put the plugin on an empty <b>FX channel</b>. Nothing plays on that channel itself, so input 1 is silent.</li>
+<li>Send the drums to <b>Input 2</b> and the keys to <b>Input 10</b>.</li>
+<li>Click sockets <b>2</b> and <b>10</b> to plug them in, and <b>1</b> to unplug it.</li>
+<li>Switch on <b>Wrap 16 to 1</b>, so that the keys fill the gap at the top. Each now has half a turn.</li>
+</ol>
 
 <h1>The motor</h1>
 <table>
@@ -194,8 +202,9 @@ li a, p a { color: #23555a; }
 <table>
 <tr><th>What happens</th><th class="w">What to look at</th></tr>
 <tr><td>No change to the sound</td><td class="w">With only socket 1 plugged in, that is right. Plug in another, or turn up Pan, Tremolo or Vibrato</td></tr>
+<tr><td>Nothing is heard at all</td><td class="w">Look at the lamps. If one <b>blinks</b>, click its socket. If none is lit, no sound is reaching the plugin: check the sends, and that the song is playing</td></tr>
 <tr><td>A sound is missing</td><td class="w">Its track must be sent to an input, and the socket with the same number must be plugged in</td></tr>
-<tr><td>Silence for part of each turn</td><td class="w">A socket is plugged in with nothing sent to it, or the first plug is not in socket 1</td></tr>
+<tr><td>Silence for part of each turn</td><td class="w">A socket is plugged in but its lamp is out, or the first plug is not in socket 1</td></tr>
 <tr><td>A track is heard all the time</td><td class="w">It is also going straight to the main output. Turn that off</td></tr>
 <tr><td>No panning</td><td class="w">The plugin must be on a stereo track</td></tr>
 <tr><td>Speed does nothing</td><td class="w">Sync is on, Run is off, or Brake is on. With high Inertia it answers slowly</td></tr>

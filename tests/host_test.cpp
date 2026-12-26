@@ -33,6 +33,15 @@ int main (int argc, char** argv)
     };
     auto set = [&] (const String& name, float v) { if (auto* p = parameter (name)) p->setValue (v); };
 
+    {   // As a music program first puts it on a track: side-chains off, nothing touched.
+        auto layout = plugin->getBusesLayout(); for (int n = 1; n < layout.inputBuses.size(); ++n) layout.inputBuses.getReference (n) = AudioChannelSet::disabled();
+        plugin->releaseResources(); check (plugin->setBusesLayout (layout), "accepts side-chains that are off");
+        plugin->setRateAndBufferSizeDetails (48000, 256); plugin->prepareToPlay (48000, 256); AudioBuffer<float> buffer (jmax (plugin->getTotalNumInputChannels(), 2), 256); MidiBuffer midi; double phase = 0;
+        auto seconds = [&] (double t) { float l = 0, r = 0, gap = 0; for (int b = 0; b < (int) (t * 187.5); ++b) { buffer.clear(); for (int i = 0; i < 256; ++i) { const float v = 0.5f * (float) std::sin (phase += 0.05); buffer.setSample (0, i, v); buffer.setSample (1, i, v); } plugin->processBlock (buffer, midi); const float x = buffer.getMagnitude (0, 0, 256), y = buffer.getMagnitude (1, 0, 256); l = jmax (l, x); r = jmax (r, y); gap = jmax (gap, std::abs (x - y)); } return std::array<float, 3> { l, r, gap }; };
+        auto got = seconds (3); check (std::abs (got[0] - 0.5f) < 0.01f && std::abs (got[1] - 0.5f) < 0.01f && got[2] < 0.001f, "a sound goes through unchanged: " + String (got[0], 3) + ", " + String (got[1], 3));
+        set ("Pan Depth", 1); got = seconds (3); check (got[2] > 0.6f, "and circles once Pan is up: " + String (got[2], 3)); set ("Pan Depth", 0);
+        set ("Patch 9", 1); float least = 1; for (int k = 0; k < 40; ++k) least = jmin (least, seconds (0.1)[0]); check (least < 0.001f, "socket 9, with nothing sent to it, is silent for half the turn"); set ("Patch 9", 0);
+    }
     for (bool stereoAux : { false, true })
     {
         auto layout = plugin->getBusesLayout();

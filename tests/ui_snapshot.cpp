@@ -39,10 +39,18 @@ int main (int argc, char** argv)
     MidiBuffer m;
     const int blocks = 48000 * 20 / 256;
     const auto t0 = Time::getMillisecondCounterHiRes();
-    for (int i = 0; i < blocks; ++i) { b.clear(); b.setSample (0, 0, 1); p.processBlock (b, m); }
+    for (int i = 0; i < blocks; ++i) { b.clear(); for (int n : { 0, 3, 7, 12 }) p.getBusBuffer (b, true, n).setSample (0, 0, 0.3f); p.processBlock (b, m); }
     std::printf ("CPU: %.2f%% of one core at 48 kHz\n", (Time::getMillisecondCounterHiRes() - t0) / 20000 * 100);
 
     e.reset(); e.reset (p.createEditor()); auto& drum = static_cast<CrystalEditor&> (*e).drum;                   // opened again, it shows what was set
+    {   // What happened in Cubase: sound sent to an input whose socket was empty.
+        auto& lamps = static_cast<CrystalEditor&> (*e).lamps; auto feed = [&] (std::initializer_list<int> to) { b.clear(); for (int n : to) p.getBusBuffer (b, true, n - 1).setSample (0, 0, 0.3f); p.processBlock (b, m); }; const auto lit = [&] (int n, int64 when) { lamps.look (when); return lamps.light (n - 1) > 0.4f; };
+        for (int i = 0; i < 60; ++i) lamps.look (0); right = true; for (int n = 1; n <= 16; ++n) right = right && ! lit (n, 0); check (right, "without sound the lamps are out");
+        feed ({ 1, 2 }); lamps.look (0); right = lamps.light (0) > 0.4f && lamps.light (1) > 0.4f; for (int n = 3; n <= 16; ++n) right = right && lamps.light (n - 1) == 0; check (right, "each lamp shows its own input");
+        lamps.look (500); check (lamps.light (0) > 0.4f && lamps.light (1) == 0, "a plugged one is steady, and an empty one blinks"); check (lamps.about (1).contains ("input 2, but its socket is not plugged in") && lamps.about (0) == "Sound is arriving at input 1." && lamps.about (3).startsWith ("No sound is arriving at input 4,"), "resting the pointer there says why");
+        const auto t = Time::getCurrentTime(); lamps.mouseDown (MouseEvent (Desktop::getInstance().getMainMouseSource(), { 9, place::socket (1).y - (float) lamps.getY() }, ModifierKeys::leftButtonModifier, 1, 0, 0, 0, 0, &lamps, &lamps, t, {}, t, 1, false)); feed ({ 2 }); check (on (2) && lit (2, 500), "a click there plugs it in, and it is steady"); set ("patch2", 0);
+        for (int i = 0; i < 60; ++i) lamps.look (0); feed ({ 1, 4, 8, 13 }); lamps.look (0); right = true; for (int n = 1; n <= 16; ++n) right = right && (lamps.light (n - 1) > 0.4f) == on (n); check (right, "in the picture, the lamps that are lit are those of the plugged sockets");
+    }
     if (argc > 2) { const int wide = String (argv[2]).getIntValue(); e->setSize (wide, wide * place::height / place::width); }
 
     { Image i (Image::ARGB, 500, 500, true); Graphics g (i); const auto from = Time::getMillisecondCounterHiRes(); for (int k = 0; k < 40; ++k) drum.paintEntireComponent (g, true); std::printf ("The drum takes %.1f ms to draw\n", (Time::getMillisecondCounterHiRes() - from) / 40); }

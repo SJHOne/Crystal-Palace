@@ -15,7 +15,8 @@ The manual is "Crystal Palace Manual.pdf", beside this file. The Help button ope
 TO USE IT IN CUBASE (version 11 or later)
 1. Put it on a stereo channel. That channel is input 1.
 2. Turn on side-chaining in the plugin's window, and send other tracks to Input 2, Input 3 and so on.
-3. Click the sockets with the same numbers. An empty socket repeats the one before it.
+   Cubase lists them as "1 - Input 2", "2 - Input 3" and so on: go by the name, not the number before it.
+3. A lamp blinks where sound arrives at an empty socket. Click that socket to plug it in. An empty socket repeats the one before it.
 4. Turn up Speed, or switch on Sync and choose the beats in each turn.
 
 With only socket 1 plugged in, the sound passes through unchanged. Plug in a second, or turn up the pan, tremolo or vibrato.
