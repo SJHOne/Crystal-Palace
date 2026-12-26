@@ -1,4 +1,4 @@
-**New in 0.2.0:** a new window, built like the machine: a clear Perspex box on aluminium pillars, sixteen sockets with their wires, a drum of vanes, and the pen nib that picked up the sound. It sounds the same as before, and songs made with 0.1.0 open as they were.
+**New in 0.2.0:** a new window, built like the machine: a clear Perspex box on aluminium pillars, sixteen sockets with their wires, a drum of vanes, and the pen nib that picked up the sound. There is now a manual, which the Help button opens, and an About card in tribute to Dave Young. It sounds the same as before, and songs made with 0.1.0 open as they were.
 
 A VST3 effect for 64-bit Windows, after the Crystal Palace that Dave Young built for the BBC Radiophonic Workshop.
 

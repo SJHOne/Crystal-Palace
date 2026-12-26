@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Crystal Palace Manual</title>
+<style>
+@page { size: A4; margin: 17mm 17mm 18mm; @bottom-center { content: counter(page); font: 9pt "Segoe UI"; color: #6b6f68; } }
+@page cover { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; } html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 10pt/1.44 "Segoe UI", sans-serif; color: #23261f; margin: 0; }
+.cover { page: cover; height: 296mm; background: #1c2a2b; color: #efe8d6; text-align: center; padding-top: 48mm; break-after: page; }
+.cover img { width: 92mm; } .cover h1 { font: 700 35pt Georgia, serif; margin: 16mm 0 2mm; color: #efe8d6; border: 0; break-before: auto; } .cover p { font-size: 13pt; margin: 2mm; color: #c9c5b3; }
+h1 { font: 700 22pt Georgia, serif; color: #23555a; break-before: page; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 1.2mm solid #c89b45; }
+h2 { font: 700 14pt Georgia, serif; color: #23555a; margin: 7mm 0 2mm; break-after: avoid; } h3 { font-size: 10.8pt; margin: 4.5mm 0 1mm; break-after: avoid; }
+p { margin: 0 0 2.4mm; orphans: 3; widows: 3; } li { margin-bottom: 1.1mm; } ul, ol { margin: 0 0 3mm; padding-left: 6mm; } li { break-inside: avoid; }
+b.k { background: #e2ebea; border: .25mm solid #9db3b1; border-radius: 1mm; padding: 0 1.3mm; font-weight: 600; font-size: 9.3pt; white-space: nowrap; }
+figure { margin: 3mm 0 3mm; break-inside: avoid; } .pic { position: relative; line-height: 0; } .pic img { width: 100%; border-radius: 1.2mm; }
+.pic i { position: absolute; transform: translate(-50%,-50%); width: 4.7mm; height: 4.7mm; border-radius: 50%; background: #c8322b; border: .35mm solid #fff; color: #fff; font: 700 7.6pt/4mm "Segoe UI"; text-align: center; }
+figcaption { font-size: 9pt; color: #5d6158; margin-top: 1.5mm; line-height: 1.35; }
+.keys { display: flex; gap: 8mm; } .keys ol { flex: 1; font-size: 9.4pt; line-height: 1.38; list-style: none; padding: 0; margin: 0 0 2mm; } .keys li { padding-left: 7mm; position: relative; }
+.keys li::before { content: attr(data-n); position: absolute; left: 0; top: .3mm; width: 4.8mm; height: 4.8mm; border-radius: 50%; background: #c8322b; color: #fff; font: 700 8pt/4.8mm "Segoe UI"; text-align: center; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 4mm; font-size: 9.6pt; } td, th { text-align: left; vertical-align: top; padding: 1.3mm 2.5mm; border-bottom: .2mm solid #c6d2d0; } th { background: #23555a; color: #fff; } tr { break-inside: avoid; }
+.note { background: #edf3f2; border-left: 1.2mm solid #c89b45; padding: 2.2mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; } .note p:last-child { margin: 0; }
+h1.on { break-before: auto; margin-top: 7mm; } td:first-child { white-space: nowrap; } td.w { white-space: normal; }
+.toc { list-style: none; padding: 0; } .toc li { display: flex; margin: 0 0 1.6mm; } .toc a { color: inherit; text-decoration: none; } .toc .dots { flex: 1; border-bottom: .3mm dotted #999; margin: 0 2mm 1.4mm; } .toc .sub { padding-left: 7mm; font-size: 9.6pt; margin-bottom: .7mm; }
+.tight td, .tight th { padding-top: .5mm; padding-bottom: .5mm; }
+li a, p a { color: #23555a; }
+</style></head><body>
+
+<section class="cover"><img src="images/cover.jpg" alt="" style="width:174mm;border-radius:2mm"><h1>Crystal Palace</h1><p>Manual</p><p style="margin-top:12mm;font-size:10.5pt">Sixteen sounds, and one vane that turns past them</p><p style="margin-top:6mm;font-size:10.5pt">In tribute to Dave Young, who built the first</p></section>
+
+<h1 class="plain">Contents</h1>
+<contents></contents>
+
+<h1>Start here</h1>
+<p>Crystal Palace is an effect. It listens to as many as sixteen sounds, but only through a small metal vane on a motor. As the vane turns, it passes each sound in order, and one melts into the next. Turned slowly, it makes a montage. Faster, it makes a rhythm. Faster still, a flutter or a buzz.</p>
+<p>It follows a machine that Dave Young built by hand for the BBC Radiophonic Workshop in the 1960s. Its clear box gave it the name.</p>
+
+<h2>Installing</h2>
+<ol>
+<li>Close your music program.</li>
+<li>Copy the <b>Crystal Palace.vst3</b> folder to <b>%LOCALAPPDATA%\Programs\Common\VST3</b>. Paste that line into the address bar of File Explorer to go there. Make the folder if it is missing.</li>
+<li>Start your music program. If the plugin is not listed, scan for plugins again.</li>
+</ol>
+<p>It needs 64-bit Windows 10 or later, and a music program that runs VST3 effects. The plugin is not digitally signed.</p>
+
+<h2>Hear something first, with one sound</h2>
+<ol>
+<li>Put <b>Crystal Palace</b> on a <b>stereo</b> track that has a long, steady sound. That track is input 1.</li>
+<li>Play. Nothing has changed yet: with only socket 1 plugged in, all sixteen vanes carry the same sound.</li>
+<li>Turn up <b>Depth</b> under <b>Pan</b>. The sound circles from side to side as the vane turns.</li>
+<li>Drag the <b>Speed</b> lever, and listen to the vane gather pace. It has weight.</li>
+<li>Switch <b>Run</b> off, and hear it run down.</li>
+</ol>
+
+<h2>Then with two</h2>
+<ol>
+<li>Send a second track to the plugin’s <b>Input 9</b>. <a href="#sending">Sending tracks to it</a> says how.</li>
+<li>Click socket <b>9</b>. A plug goes in, and the lower half of the column changes colour.</li>
+<li>Play. The two sounds now take turns, half a circle each.</li>
+</ol>
+
+<h1>The window</h1>
+<fig src="window" marks="78,556 165,215 420,480 420,190 545,382 924,122 924,178 948,100 692,226 802,282 922,225 922,294 694,410 862,398 1054,398 708,516 886,484 886,524 1054,507 60,624 429,624 798,624 1102,44 1159,44">Four sounds plugged in, at 1, 4, 8 and 13. The vane is on input 1.</fig>
+<ol class="key">
+<li><b>Sockets</b> 1 to 16. Click one to plug or unplug it.</li>
+<li><b>Wires.</b> Their colours show which sound each vane carries.</li>
+<li><b>Fixed vanes.</b> The ones you are hearing light up. Clicking one does the same as clicking its socket.</li>
+<li><b>Turning vane.</b></li>
+<li><b>Pen nib,</b> which takes the sound from the shaft.</li>
+<li><b>Speed,</b> in turns a second.</li>
+<li><b>Inertia:</b> how heavy the vane is.</li>
+<li><b>Torque, Friction, Wobble.</b></li>
+<li><b>Run, Brake, Reverse.</b></li>
+<li><b>Sync</b> to the song.</li>
+<li><b>Turning at:</b> its real speed now.</li>
+<li><b>Beats in a turn,</b> with Sync on.</li>
+<li><b>How they fade.</b></li>
+<li><b>Vane width</b> and <b>Vane gap.</b></li>
+<li><b>Rotor offset:</b> turns the vane by hand.</li>
+<li><b>Four outputs.</b> These are only a picture.</li>
+<li><b>Wrap 16 to 1.</b></li>
+<li><b>Reset on play.</b></li>
+<li><b>Output</b> level, in decibels.</li>
+<li><b>Pan.</b></li>
+<li><b>Tremolo.</b></li>
+<li><b>Vibrato.</b></li>
+<li><b>Help</b> opens this manual.</li>
+<li><b>About:</b> the version and the sources.</li>
+</ol>
+<p>Rest the pointer on a control to see what it does. Double-click a knob or lever for its standard setting, or type in the number beside it. Drag the bottom right corner to make the window larger.</p>
+
+<h1>Sixteen sounds</h1>
+<h2>Sockets</h2>
+<p>An empty socket carries the sound of the last plugged one above it, as the machine’s did. So you need very few plugs:</p>
+<table class="tight">
+<tr><th>Plugged in</th><th>What each vane carries</th></tr>
+<tr><td>1</td><td>The same sound all the way round</td></tr>
+<tr><td>1 and 9</td><td>Two sounds, half a turn each</td></tr>
+<tr><td>1, 5, 9 and 13</td><td>Four sounds, a quarter of a turn each</td></tr>
+<tr><td>1 and 13</td><td>One sound for three quarters of a turn, then another for one quarter</td></tr>
+<tr><td>5 only</td><td>Silence for the first quarter of a turn, then one sound</td></tr>
+</table>
+<p>A socket that is plugged in but has nothing sent to it is <b>silent</b>, and so are the empty ones after it. That is how to leave gaps.</p>
+<p>With <b>Wrap 16 to 1</b> on, the last sound carries on round to any empty sockets at the top.</p>
+
+<h2 id="sending">Sending tracks to it</h2>
+<p>Inputs 2 to 16 are side-chains. Your music program must allow a plugin to have more than one.</p>
+<ol>
+<li>Put the plugin on a stereo track. That track is <b>input 1</b>.</li>
+<li>Turn on side-chaining for the plugin. In Cubase, version 11 or later, that is a button at the top of the plugin’s window.</li>
+<li>Send your other tracks to <b>Input 2</b>, <b>Input 3</b> and so on.</li>
+<li>Click the socket with the same number. Sending a track is not enough by itself.</li>
+<li>If you still hear those tracks directly, turn off their own way to the main output.</li>
+</ol>
+<p>Stereo tracks are made mono on their way in. The result leaves in stereo.</p>
+<div class="note"><p><b>Not sure how many you will get.</b> All sixteen inputs work in our own tests, but we have not yet counted how many each music program offers.</p></div>
+<p>Each input also has a <b>Trim</b> of −24 to +12 dB, to even them out. The trims are not in the window: find them in your music program’s list of the plugin’s settings, as Trim 1 to Trim 16.</p>
+
+<h1>The motor</h1>
+<table>
+<tr><th>Control</th><th>What it does</th></tr>
+<tr><td>Speed</td><td>How fast it is asked to turn: from one turn in 100 seconds to 30 turns a second</td></tr>
+<tr><td>Inertia</td><td>The weight of the vane. Small, it obeys at once. Large, it takes many seconds to change</td></tr>
+<tr><td>Torque</td><td>The strength of the motor. A weak motor takes longer to bring a heavy vane up to speed</td></tr>
+<tr><td>Friction</td><td>How soon the vane slows once the motor is off</td></tr>
+<tr><td>Wobble</td><td>How unevenly it turns</td></tr>
+<tr><td>Run</td><td>The motor. Switched off, the vane runs down by itself</td></tr>
+<tr><td>Brake</td><td>Stops it quickly</td></tr>
+<tr><td>Reverse</td><td>Slows it down through a stop, then turns it the other way</td></tr>
+</table>
+<h2>In time with the song</h2>
+<p>With <b>Sync</b> on, <b>Beats in a turn</b> sets the speed and the Speed lever does nothing. At 4 beats, one turn lasts a bar of 4/4, and each input has a sixteenth note. The vane still has weight, so it glides into step.</p>
+<p>Each input is loudest exactly on its step, so it begins to be heard a little before. To make each one begin on its step, set <b>Rotor offset</b> to 15.50.</p>
+<p><b>Reset on play</b> starts the vane from the same place, already at speed, each time the song starts. Leave it on if every mixdown should be alike.</p>
+
+<h1 class="on">The pickup</h1>
+<table>
+<tr><th>Control</th><th>What it does</th></tr>
+<tr><td>How they fade</td><td><b>Capacitive</b> is how metal vanes behave. <b>Equal Power</b> keeps unlike sounds level as they cross. <b>Linear</b> is a plain crossfade</td></tr>
+<tr><td>Vane width</td><td>The width of the turning vane, in inputs. Wide, it hears two or more at once. Narrow, it hears mostly one</td></tr>
+<tr><td>Vane gap</td><td>The space between the fixed vanes. With a narrow vane, a wide gap leaves a silence between one input and the next</td></tr>
+<tr><td>Rotor offset</td><td>Turns the vane by as many inputs as it says</td></tr>
+</table>
+
+<h1>Movement</h1>
+<p>Pan, Tremolo and Vibrato all follow the vane. When it slows down, so do they, and when it stops, they stop. All three are off until you turn up their first knob. They are our additions: the machine had none.</p>
+<table>
+<tr><th>Control</th><th>What it does</th></tr>
+<tr><td>Pan, Depth</td><td>From side to side. At 1.00 it goes fully right and fully left: input 1 is in the middle, 5 on the right, and 13 on the left</td></tr>
+<tr><td>Tremolo, Depth</td><td>Louder and softer. At 1.00 it goes down to silence</td></tr>
+<tr><td>Vibrato, Sweep</td><td>Bends the pitch, as a moving pickup would. The faster the vane, the more a sweep bends it, up to a semitone each way</td></tr>
+<tr><td>Times in a turn</td><td>How many times that happens for one turn of the vane</td></tr>
+<tr><td>Phase</td><td>Where in the turn it starts. 0.50 is half a cycle later</td></tr>
+</table>
+
+<h2>Things to try</h2>
+<p>Start from the standard settings each time.</p>
+<table>
+<tr><th>For</th><th>Set</th></tr>
+<tr><td>Slow montage</td><td>Four sounds, at 1, 5, 9 and 13. <b>Speed</b> 0.05. Each is heard for 5 seconds of a 20-second turn</td></tr>
+<tr><td>A pattern in the bar</td><td>Several sounds in different sockets. <b>Sync</b> on, <b>Beats in a turn</b> 4. Sockets 1, 5, 9 and 13 are the four beats. Plug in empty ones for rests</td></tr>
+<tr><td>Chopped chord</td><td>One sound. <b>Sync</b> on, <b>Beats in a turn</b> 4. <b>Tremolo</b> Depth 1.00, 8 times in a turn: eight pulses to the bar</td></tr>
+<tr><td>Flutter</td><td>One sound. <b>Vane width</b> 0.50, <b>Vane gap</b> 0.50. <b>Speed</b> 1.00 breaks it sixteen times a second</td></tr>
+<tr><td>Buzz</td><td>The same, with <b>Speed</b> 6.00. The breaks run together into a rough tone of 96 c/s</td></tr>
+<tr><td>Running down</td><td><b>Speed</b> 4.00, <b>Inertia</b> 5.00, with several sounds. Switch <b>Run</b> off: it takes about three quarters of a minute to stop. More <b>Friction</b> shortens it</td></tr>
+<tr><td>A fader for sixteen</td><td><b>Run</b> off, <b>Reset on play</b> on. From the start of the song, <b>Rotor offset</b> chooses: 0 is input 1, 3 is input 4. Automate it to draw your own path</td></tr>
+</table>
+
+<h1>True to the original, and not</h1>
+<h2>From accounts of the machine</h2>
+<ul>
+<li>A handmade Perspex box, sixteen inputs and four outputs.</li>
+<li>Fixed vanes, and one that turns past them without touching, driven by the variable-speed motor of a dictation machine.</li>
+<li>A pickup made from the gold nib of a Conway-Stewart fountain pen.</li>
+<li>Empty sockets that repeat the one before.</li>
+</ul>
+<h2>From a photograph</h2>
+<ul><li>The pillars, the dowels in the edges of the box, the column of sockets with its grey strips and coloured wires, and two black-knobbed levers in slots.</li></ul>
+<h2>Our guesses</h2>
+<ul>
+<li>The shape of the vanes, and so the exact shape of the fades.</li>
+<li>That the two levers were for speed and weight. We found no record of what they did.</li>
+<li>How fast it turned, and how heavy it was.</li>
+</ul>
+<h2>Our additions</h2>
+<ul><li>Pan, tremolo, vibrato, keeping time with a song, the other two ways to fade, and going round from 16 to 1.</li></ul>
+<h2>Dave Young</h2>
+<p>Dave Young built the first Crystal Palace at the Radiophonic Workshop, and was asked for three more. Brian Hodgson used one in <i>The Machine Stops</i>.</p>
+<h2>Sources</h2>
+<ul>
+<li>Ray White, <a href="https://whitefiles.org/rws/r02.htm"><i>Radiophonic Workshop: Early Days</i></a>. How the machine was made, what its sockets did, and where it was heard.</li>
+<li>David Peterson, <a href="https://github.com/djpeterso23662/CrystalPalace"><i>Crystal Palace for VCV Rack</i></a>. The ring of vanes, and the four outputs. None of its code is used.</li>
+</ul>
+
+<h1>If something is wrong</h1>
+<table>
+<tr><th>What happens</th><th class="w">What to look at</th></tr>
+<tr><td>No change to the sound</td><td class="w">With only socket 1 plugged in, that is right. Plug in another, or turn up Pan, Tremolo or Vibrato</td></tr>
+<tr><td>A sound is missing</td><td class="w">Its track must be sent to an input, and the socket with the same number must be plugged in</td></tr>
+<tr><td>Silence for part of each turn</td><td class="w">A socket is plugged in with nothing sent to it, or the first plug is not in socket 1</td></tr>
+<tr><td>A track is heard all the time</td><td class="w">It is also going straight to the main output. Turn that off</td></tr>
+<tr><td>No panning</td><td class="w">The plugin must be on a stereo track</td></tr>
+<tr><td>Speed does nothing</td><td class="w">Sync is on, Run is off, or Brake is on. With high Inertia it answers slowly</td></tr>
+<tr><td>Help does nothing</td><td class="w">Windows needs a program that opens PDF files. The manual is inside the <b>Crystal Palace.vst3</b> folder, in <b>Contents\Resources</b></td></tr>
+</table>
+<h2>Licence</h2>
+<p>Copyright © 2026 Stephen Hobley. Free software, with no warranty, under the GNU Affero General Public License, version 3. Music you make with it is entirely yours. The source code is at <a href="https://github.com/SJHOne/Crystal-Palace">github.com/SJHOne/Crystal-Palace</a>.</p>
+<p>An independent tribute, not made or endorsed by the BBC.</p>
+</body></html>

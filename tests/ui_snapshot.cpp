@@ -1,4 +1,4 @@
-// Tries the window, and reports processing cost. With a name, also renders the window to a PNG: ui_snapshot [out.png [width [fast]]]
+// Tries the window, and reports processing cost. With a name, also renders the window to a PNG: ui_snapshot [out.png [width [fast|about]]]
 #include "../plugin/Editor.h"
 #include <cstdio>
 #include <set>
@@ -25,8 +25,13 @@ int main (int argc, char** argv)
     std::set<String> shown; std::function<void (Component&)> look = [&] (Component& c) { if (c.getTitle().isNotEmpty() && (dynamic_cast<Slider*> (&c) || dynamic_cast<ComboBox*> (&c) || dynamic_cast<ToggleButton*> (&c))) shown.insert (c.getTitle() + String (c.getX()) + "," + String (c.getY())); for (auto* k : c.getChildren()) look (*k); }; look (w);
     check (shown.size() == p.state.processor.getParameters().size() - 32u, "every setting but the sixteen patches and trims has a control: " + String (shown.size()));
 
+    auto& a = w.card; check (! a.isVisible(), "the About card is away at first"); w.about.onClick(); check (a.isVisible(), "About shows it"); check (a.keyPressed (KeyPress (KeyPress::spaceKey)) && a.isVisible(), "other keys stay with it"); a.keyPressed (KeyPress (KeyPress::escapeKey)); check (! a.isVisible(), "Escape puts it away");
+    right = a.links.size() == 2; for (auto* l : a.links) right = right && l->address.isWellFormed() && l->address.toString (false).startsWith ("https://"); check (right, "its sources can be opened");
+    const auto built = File::getSpecialLocation (File::currentExecutableFile).getParentDirectory().getParentDirectory().getSiblingFile ("CrystalPalace_artefacts").getChildFile ("Release");
+    for (auto* n : { "VST3/Crystal Palace.vst3/Contents/x86_64-win/Crystal Palace.vst3", "Standalone/Crystal Palace.exe" }) check (CrystalEditor::manualFor (built.getChildFile (n)).getSize() > 100000, "the manual is found from " + String (n)); check (CrystalEditor::manualFor (File ("C:\\nowhere\\x.exe")) == File() && w.help.onClick != nullptr, "its absence is noticed, and Help is there");
+
     for (auto* id : { "patch4", "patch8", "patch13" }) set (id, 1);
-    set ("panDepth", 1); set ("tremDepth", 0.5f); set ("vibDepth", 0.2f); if (argc > 3) set ("speed", 0.9f);
+    set ("panDepth", 1); set ("tremDepth", 0.5f); set ("vibDepth", 0.2f); const String how (argc > 3 ? argv[3] : ""); if (how == "fast") set ("speed", 0.9f);
     p.enableAllBuses();
     p.setRateAndBufferSizeDetails (48000, 256);
     p.prepareToPlay (48000, 256);
@@ -41,6 +46,7 @@ int main (int argc, char** argv)
     if (argc > 2) { const int wide = String (argv[2]).getIntValue(); e->setSize (wide, wide * place::height / place::width); }
 
     { Image i (Image::ARGB, 500, 500, true); Graphics g (i); const auto from = Time::getMillisecondCounterHiRes(); for (int k = 0; k < 40; ++k) drum.paintEntireComponent (g, true); std::printf ("The drum takes %.1f ms to draw\n", (Time::getMillisecondCounterHiRes() - from) / 40); }
+    if (how == "about") static_cast<CrystalEditor&> (*e).card.show();
     if (argc > 1)
     {
         auto image = e->createComponentSnapshot (e->getLocalBounds());

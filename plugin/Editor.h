@@ -1,6 +1,6 @@
 #pragma once
 #include "Processor.h"
-#include "Art.h"
+#include "About.h"
 
 /** Where things are in the rendered picture, in the window's own measure. The same numbers are in art/bench.py. */
 namespace place
@@ -55,7 +55,9 @@ public:
     void paint (juce::Graphics&) override;
     void resized() override;
 
-    SocketsView sockets; DrumView drum;
+    /** The PDF: inside the plugin's own folder, or beside the program that runs alone. A program is given to test this. */
+    static juce::File manualFor (const juce::File& program);
+    SocketsView sockets; DrumView drum; Tag help { "Help" }, about { "About" }; About card;
 private:
     using State = juce::AudioProcessorValueTreeState;
     struct Control { std::unique_ptr<juce::Component> part; juce::String label; juce::Rectangle<int> labelArea; std::unique_ptr<State::SliderAttachment> slider; std::unique_ptr<State::ComboBoxAttachment> box; std::unique_ptr<State::ButtonAttachment> button; };
@@ -63,6 +65,7 @@ private:
     void lever (const char* id, const char* label, int x, int y, int length, const char* tip);
     void menu (const char* id, const char* label, int x, int y, int w, const char* tip);
     void toggle (const char* id, const char* label, int x, int y, int w, const char* tip);
+    void openManual();
     Control& add (juce::Component*, const char* label, juce::Rectangle<int> labelArea, const char* tip);
 
     CrystalProcessor& processor;

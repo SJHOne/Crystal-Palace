@@ -156,13 +156,26 @@ CrystalEditor::CrystalEditor (CrystalProcessor& p) : AudioProcessorEditor (p), s
     const auto effect = [this] (int x, const char* depth, const char* depthName, const char* cycles, const char* phase, const char* tip) { knob (depth, depthName, x + 120, 624, tip); menu (cycles, "Times in a turn", x + 178, 622, 92, "How many times it goes round for one turn of the vane"); knob (phase, "Phase", x + 312, 624, "Where in the turn it starts"); };
     effect (52, "panDepth", "Depth", "panCycles", "panPhase", "How far the sound moves from side to side as the vane turns"); effect (421, "tremDepth", "Depth", "tremCycles", "tremPhase", "How much the loudness rises and falls as the vane turns"); effect (791, "vibDepth", "Sweep, ms", "vibCycles", "vibPhase", "How much the pitch bends as the vane turns");
 
+    content.addAndMakeVisible (help); help.setBounds (1078, 8, 48, 26); help.setTooltip ("Opens the manual, a PDF"); help.onClick = [this] { openManual(); };
+    content.addAndMakeVisible (about); about.setBounds (1132, 8, 54, 26); about.setTooltip ("What this is, whose idea it was, and where it was learned"); about.onClick = [this] { card.show(); };
+    content.addChildComponent (card); card.setBounds (0, 0, place::width, place::height);
     setResizable (true, true); getConstrainer()->setFixedAspectRatio ((double) place::width / place::height); setResizeLimits (place::width * 2 / 3, place::height * 2 / 3, place::width * 2, place::height * 2); setSize (place::width, place::height);
+}
+File CrystalEditor::manualFor (const File& program)
+{
+    const String name ("Crystal Palace Manual.pdf"); for (auto& f : { program.getSiblingFile (name), program.getParentDirectory().getSiblingFile ("Resources").getChildFile (name) }) if (f.existsAsFile()) return f;
+    return {};
+}
+void CrystalEditor::openManual()
+{
+    const auto f = manualFor (File::getSpecialLocation (File::currentExecutableFile));
+    if (f == File() || ! f.startAsProcess()) AlertWindow::showMessageBoxAsync (MessageBoxIconType::InfoIcon, "Crystal Palace", "The manual could not be opened. It is \"Crystal Palace Manual.pdf\", which came with the plugin.");
 }
 void CrystalEditor::resized() { content.setBounds (0, 0, place::width, place::height); content.setTransform (AffineTransform::scale ((float) getWidth() / place::width)); }
 void CrystalEditor::paint (Graphics& g)
 {
     g.fillAll (Colours::black); g.addTransform (AffineTransform::scale ((float) getWidth() / place::width)); g.setImageResamplingQuality (Graphics::mediumResamplingQuality); backdrop.draw (g);
-    g.setFont (art::face (18.5f, true)); art::gold (g, "Crystal Palace", { 16, 6, 300, 30 }, Justification::centredLeft); g.setFont (art::face (11.5f, false, true)); art::gold (g, "Sixteen sounds, one turning vane", { 784, 6, 400, 30 }, Justification::centredRight);
+    g.setFont (art::face (18.5f, true)); art::gold (g, "Crystal Palace", { 16, 6, 300, 30 }, Justification::centredLeft); g.setFont (art::face (11.5f, false, true)); art::gold (g, "Sixteen sounds, one turning vane", { 660, 6, 400, 30 }, Justification::centredRight);
     g.setFont (art::face (13, true)); for (auto [t, x, y] : { std::tuple ("Motor", 710, 64), std::tuple ("Pickup", 710, 347), std::tuple ("Four outputs", 710, 463), std::tuple ("Pan", 74, 574), std::tuple ("Tremolo", 443, 574), std::tuple ("Vibrato", 812, 574) }) art::engraved (g, t, Rectangle<int> (x, y, 200, 18).toFloat(), Justification::centredLeft);
     g.setFont (art::face (11)); for (auto& c : controls) if (! c.labelArea.isEmpty()) art::engraved (g, c.label, c.labelArea.toFloat(), dynamic_cast<Slider*> (c.part.get()) != nullptr && static_cast<Slider*> (c.part.get())->isRotary() ? Justification::centred : Justification::centredLeft);
 }

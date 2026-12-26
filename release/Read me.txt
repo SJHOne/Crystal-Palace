@@ -10,6 +10,8 @@ TO INSTALL
 
 To remove it, delete "Crystal Palace.vst3" from that folder.
 
+The manual is "Crystal Palace Manual.pdf", beside this file. The Help button opens it too.
+
 TO USE IT IN CUBASE (version 11 or later)
 1. Put it on a stereo channel. That channel is input 1.
 2. Turn on side-chaining in the plugin's window, and send other tracks to Input 2, Input 3 and so on.

@@ -177,6 +177,33 @@ int main()
         bool finite = true; for (float x : r.L) { finite &= std::isfinite (x); peak = std::max (peak, (double) std::abs (x)); }
         check (finite && peak < 1.6, "stable at extreme settings (peak)", peak, 1.42);
     }
+    {   // What the manual promises of its recipes. A steady 1 on one input shows how loud that input is.
+        const auto dips = [] (const std::vector<float>& x, size_t from, double level) { int n = 0; for (size_t i = from + 1; i < x.size(); ++i) n += x[i] < level && x[i - 1] >= level; return n; };
+        const auto one = [] (int, int64_t) { return 1.0f; };
+        {
+            Rig r (48000); r.p.motor.speed = 0.05f; for (size_t n : { 0, 4, 8, 12 }) r.p.patched[n] = true;
+            r.run (48000 * 20, 512, [] (int c, int64_t) { return c == 4 ? 1.0f : 0.0f; }); double heard = 0; for (float x : r.L) heard += std::abs (x) / 48000.0; near (heard, 5, 0.1, "slow montage: each of four sounds has 5 s of a 20 s turn");
+        }
+        {
+            Rig r (48000); r.p.beatsPerRev = 4; r.t.playing = true; r.t.bpm = 120; r.p.patched.fill (true);
+            r.run (96000, 512, [] (int c, int64_t) { return c == 4 ? 1.0f : 0.0f; }); double sum = 0, at = 0; for (size_t i = 0; i < r.L.size(); ++i) { sum += r.L[i]; at += r.L[i] * (double) i / 48000; } near (at / sum, 0.5, 0.01, "in step: input 5 is on the second beat of the bar"); near (sum / 48000, 0.125, 0.01, "and lasts a sixteenth note");
+            Rig q (48000); q.p.beatsPerRev = 4; q.t.playing = true; q.t.bpm = 120; q.p.patched.fill (true); q.p.offset = 15.5f; q.run (96000, 512, [] (int c, int64_t) { return c == 4 ? 1.0f : 0.0f; }); sum = at = 0; for (size_t i = 0; i < q.L.size(); ++i) { sum += q.L[i]; at += q.L[i] * (double) i / 48000; } near (at / sum, 0.5625, 0.01, "with Rotor offset at 15.5 it begins on the beat");
+        }
+        {
+            Rig r (48000); r.p.beatsPerRev = 4; r.t.playing = true; r.t.bpm = 120; r.p.tremolo.depth = 1; r.p.tremolo.cycles = 8; r.run (96000, 512, one); near (dips (r.L, 0, 0.3), 8, 0, "chopped: eight pulses in a bar"); near (r.L[0], 1, 0.01, "the first is on the beat");
+        }
+        {
+            Rig r (48000); r.p.vaneWidth = 0.5f; r.p.gap = 0.5f; r.p.motor.speed = 1; r.run (96000, 512, one); double lo = 9; for (size_t i = 48000; i < r.L.size(); ++i) lo = std::min (lo, (double) r.L[i]); near (dips (r.L, 47000, 0.5), 16, 1, "flutter: sixteen dips a turn"); check (lo < 0.02, "and each goes down to silence", lo, 0);
+            Rig q (48000); q.p.vaneWidth = 0.5f; q.p.gap = 0.5f; q.p.motor.speed = 6; q.run (96000, 512, one); near (dips (q.L, 47990, 0.5), 96, 2, "at 6 turns a second it is a buzz of 96 c/s");
+        }
+        {
+            Rig r (48000); r.p.motor.speed = 4; r.p.motor.inertia = 5; r.run (4800, 512, one); r.p.motor.run = false; int n = 0; while (r.e.motor.velocity > 0 && n < 600) { r.run (4800, 512, one); ++n; } std::printf ("      runs down from 4 rev/s in %.1f s with Inertia 5\n", n / 10.0); check (n > 100 && n < 599, "a heavy vane takes its time to run down");
+            r.p.motor.run = true; n = 0; while (r.e.motor.velocity < 3.8 && n < 600) { r.run (4800, 512, one); ++n; } std::printf ("      and gets back there in %.1f s\n", n / 10.0);
+        }
+        {
+            Rig r (48000); r.p.motor.run = false; r.p.patched.fill (true); r.p.offset = 3; r.run (9600, 512, [] (int c, int64_t) { return (float) (c + 1); }); near (r.L.back(), 4, 1e-3, "by hand: with Rotor offset at 3, input 4 is heard");
+        }
+    }
     std::printf ("\n%d failure(s)\n", failures);
     return failures != 0;
 }

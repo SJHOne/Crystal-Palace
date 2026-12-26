@@ -45,6 +45,11 @@ if(CP_BUILD_PLUGIN)
     PRIVATE crystal_dsp artwork juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 
+  # The manual goes with each, for the Help button.
+  set(CRYSTAL_MANUAL "${CMAKE_CURRENT_SOURCE_DIR}/manual/Crystal Palace Manual.pdf")
+  add_custom_command(TARGET CrystalPalace_VST3 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CRYSTAL_MANUAL}" "$<TARGET_FILE_DIR:CrystalPalace_VST3>/../Resources/Crystal Palace Manual.pdf" VERBATIM)
+  add_custom_command(TARGET CrystalPalace_Standalone POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CRYSTAL_MANUAL}" "$<TARGET_FILE_DIR:CrystalPalace_Standalone>" VERBATIM)
+
   # Loads the built VST3 as a DAW would and checks all 16 input buses.
   juce_add_console_app(host_test PRODUCT_NAME "host_test")
   target_sources(host_test PRIVATE tests/host_test.cpp)

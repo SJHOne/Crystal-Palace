@@ -19,6 +19,8 @@ Learned from Ray White's [*Radiophonic Workshop: Early Days*](https://whitefiles
 Download the zip from [Releases](https://github.com/SJHOne/Crystal-Palace/releases), and copy the `Crystal Palace.vst3` folder from it to
 `%LOCALAPPDATA%\Programs\Common\VST3`. It needs 64-bit Windows 10 or later. `Read me.txt` in the zip says how to use it in Cubase.
 
+The manual is [Crystal Palace Manual.pdf](manual/Crystal%20Palace%20Manual.pdf), and the Help button opens it.
+
 ## Licence
 Copyright (C) 2026 Stephen Hobley. Free software under the [GNU Affero General Public License, version 3](LICENSE).
 
@@ -31,6 +33,7 @@ and you must keep the credit given in [NOTICE](NOTICE): "Based on Crystal Palace
 - `art/` the window: `bench.py` models and renders it in Blender, `pack.py` gathers it into `art/images`, which is built in. Blender is needed only to change it:
   `blender -b --factory-startup -P art/bench.py -- build/art`, then `python art/pack.py build/art` (needs Pillow and NumPy)
 - `tests/` engine tests, VST3 host test, and the window: what clicks do, a picture and the CPU check
+- `manual/` the manual: `ui_snapshot build/manual/window.png 2400`, then `python manual/build.py build/manual` (needs Pillow, pypdf, and Chrome or Edge)
 - `release/` the release script, the notes for its page and the instructions that go in the zip
 
 Radiophonic Studio uses a copy of `dsp/`. Make changes here first, then copy them there.
