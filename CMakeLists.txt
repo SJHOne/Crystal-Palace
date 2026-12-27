@@ -31,7 +31,7 @@ if(CP_BUILD_PLUGIN)
 
   juce_add_plugin(CrystalPalace
     PRODUCT_NAME "Crystal Palace"
-    COMPANY_NAME "Crystal Palace Project"
+    COMPANY_NAME "Radiophonic Instruments"     # shared by all of them, so that hosts can list them together
     BUNDLE_ID "local.crystalpalace.plugin"
     PLUGIN_MANUFACTURER_CODE Cpal
     PLUGIN_CODE Cpl1
