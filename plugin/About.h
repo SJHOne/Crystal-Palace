@@ -54,13 +54,13 @@ public:
         g.fillAll (juce::Colours::black.withAlpha (0.55f)); const auto r = card(); const auto f = r.toFloat();
         for (int i = 6; i > 0; --i) { g.setColour (juce::Colours::black.withAlpha (0.1f)); g.fillRoundedRectangle (f.translated (0, 1.5f * (float) i).expanded ((float) i), 4); }
         g.setColour (juce::Colour (0xfff6ecd2)); g.fillRoundedRectangle (f, 3); g.setColour (art::red); g.drawRect (f.reduced (10), 1.5f); g.drawRect (f.reduced (14), 0.6f);
-        const auto line = [&] (const juce::String& t, int y, int high, juce::Font font, juce::Colour c) { g.setFont (font); g.setColour (c); g.drawFittedText (t, r.getX() + left, y, r.getWidth() - 2 * left, high, juce::Justification::topLeft, 4, 1.0f); };
+        const auto line = [&] (const juce::String& t, int y, int high, juce::Font font, juce::Colour c, juce::Justification j = juce::Justification::topLeft) { g.setFont (font); g.setColour (c); g.drawFittedText (t, r.getX() + left, y, r.getWidth() - 2 * left, high, j, 4, 1.0f); };
         line ("Crystal Palace", r.getY() + 34, 34, art::face (24, true), art::ink); line ("Version " JucePlugin_VersionString, r.getY() + 68, 18, art::face (11), art::pencil);
         line ("In tribute to Dave Young, who built the first Crystal Palace at the BBC Radiophonic Workshop, by hand, in a clear box, with the motor of a dictation machine and the gold nib of a fountain pen.", r.getY() + 98, 66, art::face (14, false, true), art::ink);
         line ("Brian Hodgson used one in The Machine Stops. Three more were asked for.", r.getY() + 172, 20, art::face (12), art::ink);
         line ("Where this was learned", r.getY() + 208, 20, art::face (13, true), art::red);
         for (int i = 0; i < links.size(); ++i) line (juce::String (sources[i].by) + ". " + sources[i].gave + ".", source (i) + 21, 18, art::face (11), art::pencil);
-        line (juce::String::fromUTF8 ("Copyright \xc2\xa9 2026 Stephen Hobley. Free software, with no warranty, under the GNU Affero General Public License, version 3. An independent tribute, not made or endorsed by the BBC."), r.getBottom() - 104, 36, art::face (10.5f), art::pencil);
+        line (juce::String::fromUTF8 ("Copyright \xc2\xa9 2026 Stephen Hobley.\nFree software, with no warranty, under the GNU Affero General Public License, version 3.\nAn independent tribute, not made or endorsed by the BBC."), r.getBottom() - 108, 44, art::face (10.5f), art::pencil, juce::Justification::centred);
     }
     Tag done { "Close", true }; juce::OwnedArray<Link> links;
 private:
