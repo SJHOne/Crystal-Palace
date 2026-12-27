@@ -1,3 +1,5 @@
+**New in 0.2.3:** the maker's name is now Radiophonic Instruments, the same for the whole family, so that your music program can list them together. It sounds the same as before, and your songs will find it as usual.
+
 **New in 0.2.2:** a neater About card. It sounds the same as before.
 
 **New in 0.2.1:** a lamp beside each socket lights when sound arrives there, and blinks if that socket is not plugged in. The manual says more about side-chains in Cubase.
